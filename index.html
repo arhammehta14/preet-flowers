@@ -314,9 +314,13 @@ output {
 
 .done #finished {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 94vw;
   font-style: italic;
-  font-size: 2rem;
-  gap: 18px;
+  font-size: clamp(1.1rem, 4.5vw, 2rem);
+  gap: clamp(8px, 2vw, 18px);
+  text-align: center;
   color: #ffe8f0;
   animation: bloom-in .45s ease-out
 }
@@ -583,7 +587,7 @@ dialog button {
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.3 7.15a3.71 3.71 0 1 1 7.4 0c4.72-2.2 8.15 4.7 3.05 6.74 3.3 4.2-2.78 9.15-6.75 4.03-3.97 5.12-10.05.17-6.75-4.03C.15 11.85 3.58 4.95 8.3 7.15Z"/><circle cx="12" cy="12" r="2.65"/></svg>
         <span>Hold to bloom</span>
       </button>
-      <div id="finished"><span aria-hidden="true">✦</span>In full bloom<span aria-hidden="true">✦</span></div>
+      <div id="finished"><span aria-hidden="true">✦</span>Have a nice day Betoo<span aria-hidden="true">✦</span></div>
     </div>
     <div id="meter" role="progressbar" aria-label="Bloom progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
       <div class="track"><div id="progress"></div></div><output id="number">0%</output>
@@ -1641,7 +1645,7 @@ function finish() {
   progress = 1;
   loop = 0;
   release();
-  $('live').textContent = 'In full bloom';
+  $('live').textContent = 'Have a nice day Betoo';
   chime(659.26);
   chime(987.77, .16);
   chime(1318.5, .35);
