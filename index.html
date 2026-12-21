@@ -143,6 +143,10 @@ svg {
   width: 44px
 }
 
+#flowers {
+  width: 44px
+}
+
 #sound[aria-pressed="true"] {
   color: var(--rose);
   border-color: #ffbcd14a
@@ -161,6 +165,16 @@ svg {
 
 #share svg {
   width: 19px
+}
+
+#flowers svg {
+  width: 19px;
+  height: 19px
+}
+
+#flowers[aria-expanded="true"] {
+  color: var(--rose);
+  border-color: #ffbcd14a
 }
 
 #stage {
@@ -430,6 +444,119 @@ dialog button {
   margin: auto
 }
 
+.flower-picker {
+  max-height: min(88vh, 640px);
+  overflow: auto;
+  padding: 24px;
+  background: radial-gradient(ellipse at 50% 0%, #63344c, #2c1e2b 62%);
+}
+
+.flower-picker-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px
+}
+
+.flower-picker-kicker {
+  margin: 0 0 5px;
+  color: var(--rose);
+  font-size: .75rem;
+  letter-spacing: .11em;
+  text-transform: uppercase
+}
+
+.flower-picker h2 {
+  margin: 0;
+  font: normal 1.65rem/1.1 var(--serif);
+  letter-spacing: -.035em
+}
+
+.flower-picker-intro {
+  margin: 9px 0 17px;
+  color: #d7c3d1;
+  font-size: .9rem;
+  line-height: 1.45
+}
+
+.flower-grid {
+  display: grid;
+  gap: 9px
+}
+
+.flower-choice {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  justify-content: start;
+  gap: 10px;
+  width: 100%;
+  min-height: 62px;
+  margin: 0;
+  padding: 9px 12px;
+  border: 1px solid #fbdae535;
+  border-radius: 14px;
+  color: var(--ivory);
+  background: #fff8;
+  text-align: left;
+  transition: border-color .2s, background .2s, transform .2s
+}
+
+.flower-choice[aria-pressed="true"] {
+  border-color: #ffafcbad;
+  background: #ffafcb17;
+  box-shadow: inset 0 0 0 1px #ffafcb38
+}
+
+.flower-choice:hover {
+  border-color: #f9c7dd73;
+  background: #f3b9cc15
+}
+
+.flower-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fff9;
+  font-size: 1.3rem;
+  line-height: 1
+}
+
+.flower-choice[data-style="gypsophila"] .flower-mark { color: #cf9ebc }
+.flower-choice[data-style="peruvian"] .flower-mark { color: #e87ea9 }
+.flower-choice[data-style="lisianthus"] .flower-mark { color: #ac83d2 }
+.flower-choice[data-style="snapdragons"] .flower-mark { color: #e9869d }
+.flower-choice[data-style="greenery"] .flower-mark { color: #729d7e }
+
+.flower-choice strong,
+.flower-choice small {
+  display: block
+}
+
+.flower-choice strong {
+  font-size: .94rem;
+  font-weight: 600
+}
+
+.flower-choice small {
+  margin-top: 3px;
+  color: #cfb9ca;
+  font-size: .78rem
+}
+
+.flower-picker-close {
+  flex: 0 0 36px;
+  width: 36px;
+  min-height: 36px;
+  margin: 0;
+  border: 1px solid #fbdae535;
+  border-radius: 50%;
+  color: #f8eaf0;
+  font-size: 1.35rem;
+  line-height: 1
+}
+
 @media (hover:hover) {
   .top-button:hover {
     border-color: #f9c7dd73;
@@ -573,6 +700,9 @@ dialog button {
       <button id="sound" class="top-button" aria-label="Sound" aria-pressed="false" title="Turn sound on">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.5 5.8 9H3v6h2.8l5.2 4.5Z"/><path class="off" d="m16.25 9.5 5 5m0-5-5 5"/><path class="on" d="M15 8.6a5 5 0 0 1 0 6.8M18 5a9.5 9.5 0 0 1 0 14"/></svg>
       </button>
+      <button id="flowers" class="top-button" type="button" aria-label="Choose bouquet accents" aria-haspopup="dialog" aria-controls="flowerPicker" aria-expanded="false" title="Choose bouquet accents">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20v-5m0-4c-2.2-2.3-5.4-.6-4.7 1.8.4 1.5 2.5 2.1 4.7.2m0-2c2.2-2.3 5.4-.6 4.7 1.8-.4 1.5-2.5 2.1-4.7.2m0-2c-2.9-1.2-2.6-4.9-.2-5.4 1.5-.3 2.7 1.5 2.4 5.4m-2.2 0c-1.8-2.6.3-5.6 2.5-4.5 1.4.7 1.4 2.9-.3 5.1"/><circle cx="12" cy="11" r="1.3"/></svg>
+      </button>
       <button id="share" class="top-button" aria-label="Share link">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4.5 4.5L12 3l4.5 4.5M7 10H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10h-2"/></svg>
         <span>Share</span>
@@ -597,6 +727,20 @@ dialog button {
   <div class="notice" id="notice" role="status"></div>
   <span id="live" class="sr" aria-live="polite"></span>
   <dialog id="linkBox"><label for="address">Share this bouquet</label><input id="address" readonly><button id="close">Close</button></dialog>
+  <dialog id="flowerPicker" class="flower-picker" aria-labelledby="flowerTitle">
+    <div class="flower-picker-head">
+      <div><p class="flower-picker-kicker">A little personal touch</p><h2 id="flowerTitle">Choose your accents</h2></div>
+      <button id="closeFlowers" class="flower-picker-close" type="button" aria-label="Close flower styles">×</button>
+    </div>
+    <p class="flower-picker-intro">Pick the little blooms and greenery around your bouquet.</p>
+    <div class="flower-grid" role="group" aria-label="Bouquet accent styles">
+      <button class="flower-choice" type="button" data-style="gypsophila" aria-pressed="true"><span class="flower-mark" aria-hidden="true">✿</span><span><strong>Gypsophila</strong><small>Soft baby’s breath</small></span></button>
+      <button class="flower-choice" type="button" data-style="peruvian" aria-pressed="false"><span class="flower-mark" aria-hidden="true">✧</span><span><strong>Peruvian lily</strong><small>Starry pink petals</small></span></button>
+      <button class="flower-choice" type="button" data-style="lisianthus" aria-pressed="false"><span class="flower-mark" aria-hidden="true">❀</span><span><strong>Lisianthus</strong><small>Ruffled pastel blooms</small></span></button>
+      <button class="flower-choice" type="button" data-style="snapdragons" aria-pressed="false"><span class="flower-mark" aria-hidden="true">✽</span><span><strong>Snapdragons</strong><small>Tall, cheerful blossoms</small></span></button>
+      <button class="flower-choice" type="button" data-style="greenery" aria-pressed="false"><span class="flower-mark" aria-hidden="true">❧</span><span><strong>Greenery</strong><small>Soft eucalyptus leaves</small></span></button>
+    </div>
+  </dialog>
 </main>
 <noscript>Turn on JavaScript to bloom the flowers.</noscript>
 
@@ -1408,6 +1552,217 @@ function fireflies(t, s, progress, elapsed) {
   }
   ctx.globalAlpha = 1;
 }
+
+const bouquetOptions = {
+  gypsophila: { label: 'Gypsophila', colors: ['#fff4fb', '#f9dfed', '#eee5fa'], center: '#ffe4ae' },
+  peruvian: { label: 'Peruvian lily', colors: ['#ee83ad', '#f7aac5', '#ffd1a7'], center: '#ffe7a3' },
+  lisianthus: { label: 'Lisianthus', colors: ['#c7a9e8', '#e1c1e9', '#fff0f5'], center: '#ffebc3' },
+  snapdragons: { label: 'Snapdragons', colors: ['#f187a9', '#ffb5c6', '#f6d8a2'], center: '#ffedbb' },
+  greenery: { label: 'Greenery', colors: ['#789a81', '#9fba9a', '#c1d1ad'], center: '#f7e9c2' }
+};
+let bouquetStyle = 'gypsophila';
+const driftPetals = Array.from({ length: 22 }, () => ({
+  x: (rand() - .5) * .72,
+  y: rand() * .68 - .38,
+  phase: rand() * tau,
+  speed: .025 + rand() * .045,
+  size: .006 + rand() * .008,
+  color: ['#ffd2e5', '#f6e4f8', '#ffe6c7', '#e9d9ff'][rand() * 4 | 0]
+}));
+const burstBits = Array.from({ length: 30 }, (_, i) => ({
+  angle: tau * i / 30 + (rand() - .5) * .13,
+  speed: 46 + rand() * 76,
+  size: 3 + rand() * 4,
+  heart: i % 4 === 0,
+  color: ['#ff9fc7', '#ffd4e6', '#e9bbff', '#ffe8a9', '#aee2ff'][i % 5]
+}));
+
+function drawPetal(x, y, size, color, rotation = 0, alpha = 1) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(rotation);
+  ctx.globalAlpha *= alpha;
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.ellipse(0, 0, size * .47, size, 0, 0, tau);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawLeaf(x, y, size, color, rotation, alpha = 1) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(rotation);
+  ctx.globalAlpha *= alpha;
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.quadraticCurveTo(size * .95, -size * .95, size * 1.8, -size * .1);
+  ctx.quadraticCurveTo(size * .95, size * .9, 0, 0);
+  ctx.fill();
+  ctx.strokeStyle = '#f5f6d68a';
+  ctx.lineWidth = Math.max(.65, size * .08);
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.quadraticCurveTo(size * .8, -size * .18, size * 1.55, -size * .12);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawAccentBloom(x, y, size, style, variant, alpha) {
+  const option = bouquetOptions[style];
+  ctx.save();
+  if (style === 'greenery') {
+    ctx.fillStyle = option.center;
+    ctx.globalAlpha *= alpha * .8;
+    ctx.beginPath();
+    ctx.arc(x, y, size * .15, 0, tau);
+    ctx.fill();
+    ctx.restore();
+    return;
+  }
+  if (style === 'gypsophila') {
+    for (let j = 0; j < 5; j++) {
+      const a = tau * j / 5;
+      drawPetal(x + cos(a) * size * .48, y + sin(a) * size * .48, size * .34,
+        option.colors[(variant + j) % option.colors.length], a, alpha);
+    }
+    ctx.fillStyle = option.center;
+    ctx.globalAlpha *= alpha;
+    ctx.beginPath();
+    ctx.arc(x, y, size * .19, 0, tau);
+    ctx.fill();
+    ctx.restore();
+    return;
+  }
+  const count = style === 'peruvian' ? 6 : style === 'lisianthus' ? 8 : 5;
+  for (let j = 0; j < count; j++) {
+    const a = tau * j / count + variant * .27;
+    const radius = style === 'lisianthus' && j >= 5 ? size * .26 : size * .2;
+    const colorIndex = style === 'lisianthus' && j >= 5 ? (variant + 1) % option.colors.length : variant;
+    drawPetal(x + cos(a) * radius, y + sin(a) * radius, size * (style === 'peruvian' ? .67 : .54),
+      option.colors[colorIndex], a, alpha * (j % 2 ? .83 : 1));
+  }
+  ctx.fillStyle = option.center;
+  ctx.globalAlpha *= alpha;
+  ctx.beginPath();
+  ctx.arc(x, y, size * .17, 0, tau);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawBouquetAccents(t, s, amount) {
+  const placements = [
+    [-.305, -.20], [-.275, -.07], [-.245, .08], [-.205, .16],
+    [.305, -.20], [.275, -.07], [.245, .08], [.205, .16]
+  ];
+  const option = bouquetOptions[bouquetStyle];
+  placements.forEach(([x, y], i) => {
+    const reveal = smooth((amount - .50 - i * .018) / .2);
+    if (!reveal) return;
+    const sway = motion.matches ? 0 : sin(t * .7 + i * 1.4) * .004;
+    const px = (x + sway) * s,
+      py = y * s,
+      baseX = x * .33 * s,
+      baseY = .31 * s;
+    ctx.save();
+    ctx.globalAlpha = .78 * reveal;
+    ctx.strokeStyle = bouquetStyle === 'greenery' ? '#8eb697' : '#8ea987';
+    ctx.lineWidth = Math.max(1, s * .0023);
+    ctx.beginPath();
+    ctx.moveTo(baseX, baseY);
+    ctx.quadraticCurveTo(px * .65, py + s * .17, px, py);
+    ctx.stroke();
+    const leafCount = bouquetStyle === 'greenery' ? 4 : 2;
+    for (let j = 0; j < leafCount; j++) {
+      const f = .24 + j * .18;
+      const lx = baseX + (px - baseX) * f,
+        ly = baseY + (py - baseY) * f;
+      const side = (j + i) % 2 ? 1 : -1;
+      drawLeaf(lx, ly, s * (bouquetStyle === 'greenery' ? .022 : .016),
+        option.colors[(i + j) % option.colors.length], side * (i < 4 ? -.65 : Math.PI + .65), .82 * reveal);
+    }
+    if (bouquetStyle === 'snapdragons') {
+      for (let j = 0; j < 4; j++) {
+        const f = .18 + j * .2;
+        drawAccentBloom(baseX + (px - baseX) * f, baseY + (py - baseY) * f,
+          s * (.024 + j * .001), bouquetStyle, i + j, .9 * reveal);
+      }
+    } else if (bouquetStyle === 'gypsophila') {
+      for (let j = 0; j < 4; j++) {
+        const a = tau * j / 4 + i;
+        drawAccentBloom(px + cos(a) * s * .018, py + sin(a) * s * .018,
+          s * .016, bouquetStyle, i + j, .92 * reveal);
+      }
+    } else {
+      drawAccentBloom(px, py, s * (bouquetStyle === 'greenery' ? .021 : .034), bouquetStyle, i, .95 * reveal);
+    }
+    ctx.restore();
+  });
+  ctx.globalAlpha = 1;
+}
+
+function drawSparkleTrail(t, s, amount) {
+  if (amount <= 0) return;
+  for (let i = 1; i <= 9; i++) {
+    const at = clamp(amount - i * .009);
+    const point = trail[Math.round(at * (trail.length - 1))];
+    const x = (point[0] / cell.width - .5) * s;
+    const y = (point[1] / cell.height - .5) * 1.13 * s;
+    const fade = (1 - i / 11) * (.7 + .3 * sin(t * 3 + i));
+    if (i % 3 === 0) glint(x + sin(t + i) * 3, y, s * .008, '#ffe2f1');
+    drawPetal(x, y, s * (.006 + i * .00045), i % 2 ? '#ffb9d7' : '#ffe6bc',
+      t * .7 + i * .9, fade);
+  }
+}
+
+function drawDriftingPetals(t, s) {
+  for (const p of driftPetals) {
+    const fall = (p.y + .38 + (motion.matches ? 0 : t * p.speed)) % .68;
+    const x = p.x + (motion.matches ? 0 : sin(t * .8 + p.phase) * .035);
+    const y = fall - .38;
+    drawPetal(x * s, y * s, p.size * s, p.color, p.phase + (motion.matches ? 0 : t), .75);
+  }
+}
+
+function drawHeart(x, y, size, color, alpha) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(size / 12, size / 12);
+  ctx.globalAlpha *= alpha;
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(0, 9);
+  ctx.bezierCurveTo(-15, 0, -8, -9, 0, -4);
+  ctx.bezierCurveTo(8, -9, 15, 0, 0, 9);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawCelebration(age) {
+  if (age >= 1.9) return;
+  const message = $('finished');
+  if (!message || !complete) return;
+  const messageBox = message.getBoundingClientRect();
+  const mainBox = main.getBoundingClientRect();
+  const x = messageBox.left - mainBox.left + messageBox.width / 2;
+  const y = messageBox.top - mainBox.top + messageBox.height / 2;
+  const fade = 1 - smooth(age / 1.9);
+  for (const bit of burstBits) {
+    const distance = bit.speed * age;
+    const bx = x + cos(bit.angle) * distance;
+    const by = y + sin(bit.angle) * distance - age * age * 15;
+    if (bit.heart) {
+      drawHeart(bx, by, bit.size * 1.4, bit.color, fade);
+    } else {
+      ctx.globalAlpha = fade;
+      glint(bx, by, bit.size * (1 - age * .3), bit.color);
+      ctx.fillStyle = bit.color;
+      ctx.fillRect(bx - 1, by - 1, 2, 2);
+    }
+    ctx.globalAlpha = 1;
+  }
+}
 // Interpolated forewing and hindwing profiles from Butterfly in bouquet.py.
 function interpolate(x, xs, ys) {
   if (x < xs[0]) return ys[0];
@@ -1488,7 +1843,8 @@ let heldKey = false,
   heldFinger = null,
   complete = false,
   progress = 0,
-  loop = 0;
+  loop = 0,
+  burstAge = Infinity;
 let prev = 0,
   sound = false,
   audio, toneIndex = 0,
@@ -1563,6 +1919,28 @@ $('share').onclick = async () => {
 };
 $('close').onclick = () => $('linkBox').close();
 $('address').onclick = e => e.target.select();
+const flowerDialog = $('flowerPicker'),
+  flowerButton = $('flowers');
+flowerButton.onclick = () => {
+  flowerDialog.showModal();
+  flowerButton.setAttribute('aria-expanded', 'true');
+};
+$('closeFlowers').onclick = () => flowerDialog.close();
+flowerDialog.addEventListener('close', () => flowerButton.setAttribute('aria-expanded', 'false'));
+flowerDialog.addEventListener('click', e => {
+  if (e.target === flowerDialog) flowerDialog.close();
+});
+document.querySelectorAll('.flower-choice').forEach(button => {
+  button.addEventListener('click', () => {
+    bouquetStyle = button.dataset.style;
+    document.querySelectorAll('.flower-choice').forEach(choice =>
+      choice.setAttribute('aria-pressed', String(choice === button)));
+    canvas.setAttribute('aria-label', `Hold to make a blue butterfly gather tiny letters into a bouquet with ${bouquetOptions[bouquetStyle].label} accents.`);
+    flowerButton.title = `Bouquet accents: ${bouquetOptions[bouquetStyle].label}`;
+    notify(`${bouquetOptions[bouquetStyle].label} selected`);
+    flowerDialog.close();
+  });
+});
 
 function holding() {
   return !complete && (heldKey || heldFinger !== null)
@@ -1591,6 +1969,7 @@ function release() {
 
 function restart() {
   progress = loop = toneIndex = 0;
+  burstAge = Infinity;
   complete = false;
   release();
   meter();
@@ -1644,6 +2023,7 @@ function finish() {
   complete = true;
   progress = 1;
   loop = 0;
+  burstAge = 0;
   release();
   $('live').textContent = 'Have a nice day Betoo';
   chime(659.26);
@@ -1669,6 +2049,7 @@ function animate(now) {
     const proposed = loop + dt;
     if (introFrames + Math.floor(proposed * rate) % loopFrames < loaded) loop = proposed;
   }
+  if (complete && Number.isFinite(burstAge)) burstAge += dt;
   const idx = complete ? introFrames + Math.floor(loop * rate) % loopFrames : Math.floor(progress *
     introFrames);
   rasterize(idx);
@@ -1686,8 +2067,12 @@ function animate(now) {
     const hh = s * 1.13;
     ctx.drawImage(cell, -s / 2, -hh / 2, s, hh);
   }
+  drawBouquetAccents(t, s, progress);
+  if (!complete) drawSparkleTrail(t, s, progress);
+  else drawDriftingPetals(motion.matches ? 0 : loop, s);
   butterfly(t, s, progress, loop);
   ctx.restore();
+  if (complete) drawCelebration(burstAge);
 }
 // Wait until the embedded animation data below is available.
 document.addEventListener('DOMContentLoaded', () => {
